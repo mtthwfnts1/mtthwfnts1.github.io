@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineer Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* COLOR PALETTE APPLICATION */
+        :root {
+            /* Extracted from your image */
+            --col-mint: #b7e5cd;
+            --col-sage: #8abfb3;  /* Approximate matching teal */
+            --col-slate: #2f4f61; /* Approximate matching dark blue */
+            --col-rust: #c07b5e;  /* Approximate matching terracotta */
+
+            /* Functional Mappings */
+            --primary-color: var(--col-slate);      /* Main text & Nav */
+            --accent-color: var(--col-rust);        /* Buttons & Highlights */
+            --secondary-bg: var(--col-mint);        /* Backgrounds */
+            --tertiary-bg: var(--col-sage);         /* Cards/Accents */
+            --light-text: #ffffff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--primary-color);
+            /* Remove the padding-top here, handled by section spacing now */
+        }
+
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* FIX FOR NAVIGATION HIGHLIGHTING & SCROLL POSITION */
+        section {
+            padding: 80px 0;
+            /* This ensures the scroll stops exactly below the navbar */
+            scroll-margin-top: 70px; 
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color); /* Rust underline */
+            bottom: 0;
+            left: calc(50% - 30px);
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--col-slate) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--col-mint) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 600;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+
+        /* Active State for Nav */
+        .navbar-nav .nav-link.active, .navbar-nav .show>.nav-link {
+            color: var(--col-rust) !important; /* Rust highlight */
+            /* Optional: Add background for clearer indication */
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        .nav-link:hover {
+            color: var(--col-mint) !important;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 90vh;
+            /* Overlay using the Slate color */
+            background: linear-gradient(rgba(47, 79, 97, 0.85), rgba(47, 79, 97, 0.95)), url('https://images.unsplash.com/photo-1555099962-4199c345e5dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        #hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .typed-text {
+            color: var(--col-mint); /* Mint typewriter text */
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-color: #a66a50; /* Darker Rust */
+            border-color: #a66a50;
+        }
+        
+        .btn-outline-light:hover {
+            background-color: var(--col-mint);
+            color: var(--col-slate);
+            border-color: var(--col-mint);
+        }
+
+        /* Background Utilities */
+        .bg-mint {
+            background-color: rgba(183, 229, 205, 0.3); /* Subtle Mint */
+        }
+        
+        .bg-white {
+            background-color: #ffffff;
+        }
+
+        /* Skills Badges */
+        .skill-badge {
+            font-size: 0.95rem;
+            padding: 10px 18px;
+            margin: 6px;
+            border-radius: 30px;
+            background-color: white;
+            color: var(--col-slate);
+            border: 2px solid var(--col-sage); /* Teal Border */
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            background-color: var(--col-slate);
+            color: var(--col-mint);
+            border-color: var(--col-slate);
+            transform: translateY(-3px);
+        }
+        
+        .skill-category-title {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* Experience Timeline */
+        .timeline-card {
+            border-left: 4px solid var(--accent-color); /* Rust Line */
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 50px;
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--col-mint);
+            border: 4px solid var(--accent-color);
+            border-radius: 50%;
+            left: -12px;
+            top: 5px;
+        }
+        
+        .experience-date {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        
+        .company-name {
+            color: var(--col-sage);
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        /* Contact Info */
+        .contact-item {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(47, 79, 97, 0.08); /* Colored shadow */
+            border-bottom: 5px solid var(--col-sage);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        .contact-item:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--accent-color);
+        }
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--col-slate);
+            color: var(--col-mint);
+        }
+
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="100" tabindex="0">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">MATTHEW FUENTES</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="container" data-aos="zoom-in">
+            <h1>Hello, I'm Matt</h1>
+            <p>I am a <span class="typed-text"></span></p>
+            <div class="mt-4">
+                <a href="#contact" class="btn btn-primary btn-lg me-3 rounded-pill shadow">Get in Touch</a>
+                <a href="#experience" class="btn btn-outline-light btn-lg rounded-pill">View Experience</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="bg-mint">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Profile Summary</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 lead text-center" data-aos="fade-up" data-aos-delay="100">
+                    <p style="line-height: 1.8;">A developer with over 5 years of experience in software engineering under the Telecommunications Business Support System (Billing) domain. Skilled in designing, building, and configuring enterprise applications using Java EE, Oracle PL/SQL, and Unix/Linux scripting. Experienced in full software development lifecycle—from requirement analysis and design documentation to testing, deployment, and post-implementation support. Adept in process improvement, peer review, and team knowledge transfer, with strong analytical and communication skills that support efficient collaboration and issue resolution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="bg-white">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Core Skills</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-4 text-center mb-5" data-aos="fade-right" data-aos-delay="100">
+                    <h5 class="skill-category-title">Technical & Development</h5>
+                    <div>
+                        <span class="skill-badge">Java EE Application Development</span>
+                        <span class="skill-badge">Oracle PL/SQL Programming</span>
+                        <span class="skill-badge">Unix/Linux Shell Scripting</span>
+                        <span class="skill-badge">Database Management</span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-5" data-aos="fade-up" data-aos-delay="200">
+                     <h5 class="skill-category-title">Domain & Process</h5>
+                    <div>
+                        <span class="skill-badge">Telecommunications Billing Systems</span>
+                        <span class="skill-badge">SDLC: Design, Build, Test, Deploy</span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center mb-5" data-aos="fade-left" data-aos-delay="300">
+                    <h5 class="skill-category-title">Soft Skills</h5>
+                    <div>
+                         <span class="skill-badge">Analytical Thinking & Problem Solving</span>
+                         <span class="skill-badge">Cross-Team Collaboration</span>
+                         <span class="skill-badge">Adaptability & Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="bg-mint">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Professional Experience</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    
+                    <div class="timeline-card" data-aos="fade-up" data-aos-delay="100">
+                        <span class="experience-date">December 2021 – Present</span>
+                        <h3 class="job-title">Software Engineer</h3>
+                        <h4 class="company-name">Accenture, Inc.</h4>
+                        <ul class="experience-list mt-3">
+                            <li>Designed, built, and configured application components to meet business and billing process requirements.</li>
+                            <li>Participated in planning, design, build, testing, and deployment activities to ensure successful project releases.</li>
+                            <li>Prepared and peer-reviewed design documents, ensuring compliance with functional and technical specifications.</li>
+                            <li>Assisted application maintenance team by addressing development-related concerns and clarifying issues raised by customers through billing incident tickets.</li>
+                            <li>Conducted knowledge transfer sessions to application maintenance teams after each deployment.</li>
+                            <li>Presented design walkthroughs (WT) to business users for review and validation of proposed solutions.</li>
+                            <li>Supported test execution by clarifying billing logic and resolving inquiries, requests and concerns raised by testers.</li>
+                            <li>Assisted team members in completing deliverables and guided new roll-ins on Telco Billing application processes.</li>
+                            <li>Developed a Java-based automation tool to convert .CSV files to Excel format, streamlining data handling tasks.</li>
+                            <li>Handled admin tasks outside development scope, transitioning from secondary to primary point of contact (POC) for managing and maintaining the team's access control logs.</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-card" data-aos="fade-up" data-aos-delay="200">
+                        <span class="experience-date">February 2020 – November 2021</span>
+                        <h3 class="job-title">Associate Software Engineer</h3>
+                        <h4 class="company-name">Accenture, Inc.</h4>
+                        <ul class="experience-list mt-3">
+                            <li>Gained comprehensive application knowledge through knowledge transfer (KT) sessions led by senior developers.</li>
+                            <li>Delivered assigned requirements with minimal supervision and maintained low defect rates.</li>
+                            <li>Supported the deployment of a new customer market integration into the existing billing application, from planning through go-live.</li>
+                            <li>Progressed from secondary to primary point of contact (POC) for requirement delivery, handling coordination with business users.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="bg-white">
+        <div class="container">
+             <div class="row align-items-start">
+                 <div class="col-md-6 mb-5" data-aos="fade-right">
+                    <h2 class="section-title" style="text-align: left;">Education</h2>
+                    
+                    <div class="mb-5 p-4 bg-light rounded shadow-sm border-start border-4 border-success">
+                        <h4>Bachelor of Science in Information Technology (Cum Laude)</h4>
+                        <p class="text-muted mb-2">Cavite State University - CCAT Campus</p>
+                        <span class="badge bg-secondary">2015 – 2019</span>
+                    </div>
+                    
+                    <div class="p-4 bg-light rounded shadow-sm border-start border-4 border-success">
+                        <h4>Amaya School of Home Industries</h4>
+                        <span class="badge bg-secondary">2011 – 2015</span>
+                    </div>
+                 </div>
+
+                 <div class="col-md-6" data-aos="fade-left">
+                     <h2 class="section-title" style="text-align: left;">Additional Info</h2>
+                     
+                     <div class="p-4 rounded border border-2" style="border-color: var(--col-mint) !important;">
+                         <h5 class="mb-3" style="color: var(--col-rust);"><i class="bi bi-translate me-2"></i>Languages</h5>
+                         <p>English, Filipino</p>
+
+                         <hr style="color: var(--col-slate);">
+
+                         <h5 class="mb-3 mt-4" style="color: var(--col-rust);"><i class="bi bi-award me-2"></i>Certifications</h5>
+                         <ul class="list-unstyled">
+                             <li class="mb-3 d-flex align-items-start">
+                                 <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                                 <span>FY25 Road to Leadership Lite - Accenture</span>
+                            </li>
+                             <li class="d-flex align-items-start">
+                                 <i class="bi bi-check-circle-fill text-success me-2 mt-1"></i>
+                                 <span>FY25 Information Security Elite Advocate - Accenture</span>
+                            </li>
+                         </ul>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-mint">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill contact-icon"></i>
+                        <h4>Email</h4>
+                        <p><a href="mailto:matthew.d.fuentes@icloud.com" class="text-decoration-none text-muted">matthew.d.fuentes@icloud.com</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-item">
+                        <i class="bi bi-linkedin contact-icon"></i>
+                        <h4>LinkedIn</h4>
+                        <p><a href="https://www.linkedin.com/in/matthew-fuentes-087a85188/" class="text-decoration-none text-muted">linkedin.com/in/matthew-fuentes</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt-fill contact-icon"></i>
+                        <h4>Location</h4>
+                        <p class="text-muted">Philippines (Open to Remote)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4">
+        <div class="container">
+            <p class="mb-0 small opacity-75">© 2025 Matthew Fuentes</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 120
+        });
+
+        // Initialize Typed.js
+        var typed = new Typed('.typed-text', {
+            strings: ['Senior Software Engineer.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true
+        });
+
+        // Close mobile menu on click
+        const navLinks = document.querySelectorAll('.nav-item:not(.dropdown)');
+        const menuToggle = document.getElementById('navbarNav');
+        const bsCollapse = new bootstrap.Collapse(menuToggle, {toggle: false});
+        navLinks.forEach((l) => {
+            l.addEventListener('click', () => { 
+                if(menuToggle.classList.contains('show')) {
+                    bsCollapse.toggle();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
